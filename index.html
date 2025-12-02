@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>AION — Your Personal AI Learning & Skill Coach</title>
+	<meta name="description" content="AION builds a personalized AI learning and implementation roadmap for your job and goals — daily 10-minute lessons, automation suggestions, and tools matched to your career." />
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--bg: #050816;
+			--bg-soft: #0b1020;
+			--bg-soft-2: #101528;
+			--primary: #4f46e5;
+			--primary-soft: rgba(79, 70, 229, 0.12);
+			--primary-strong: #6366f1;
+			--accent: #22c55e;
+			--text: #f9fafb;
+			--text-soft: #9ca3af;
+			--border-subtle: rgba(148, 163, 184, 0.25);
+			--card-border: rgba(148, 163, 184, 0.18);
+			--shadow-soft: 0 20px 40px rgba(15, 23, 42, 0.45);
+			--radius-lg: 18px;
+			--radius-xl: 24px;
+			--transition: 200ms ease;
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			background: radial-gradient(circle at top left, #1e293b 0, #020617 45%, #020617 100%);
+			color: var(--text);
+			min-height: 100vh;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		img {
+			max-width: 100%;
+			display: block;
+		}
+
+		/* Layout */
+
+		.page {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		header {
+			position: sticky;
+			top: 0;
+			z-index: 20;
+			border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+			background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.9) 60%, rgba(2, 6, 23, 0));
+			backdrop-filter: blur(22px);
+		}
+
+		.nav {
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 16px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.logo-mark {
+			width: 32px;
+			height: 32px;
+			border-radius: 999px;
+			background: conic-gradient(from 140deg, #4f46e5, #22c55e, #0ea5e9, #4f46e5);
+			padding: 2px;
+		}
+
+		.logo-inner {
+			width: 100%;
+			height: 100%;
+			border-radius: inherit;
+			background: radial-gradient(circle at 30% 10%, #e5e7eb 0, #020617 65%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: 700;
+			font-size: 14px;
+			color: #020617;
+		}
+
+		.logo-text-main {
+			font-weight: 600;
+			font-size: 17px;
+			letter-spacing: 0.18em;
+			text-transform: uppercase;
+		}
+
+		.logo-text-sub {
+			font-size: 11px;
+			color: var(--text-soft);
+		}
+
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+			font-size: 14px;
+			color: var(--text-soft);
+		}
+
+		.nav-links a {
+			position: relative;
+			padding: 4px 0;
+		}
+
+		.nav-links a::after {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			width: 0;
+			height: 2px;
+			border-radius: 999px;
+			background: linear-gradient(to right, var(--primary), var(--accent));
+			transition: width 180ms ease;
+		}
+
+		.nav-links a:hover::after {
+			width: 100%;
+		}
+
+		.nav-cta {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			border-radius: 999px;
+			border: 1px solid transparent;
+			padding: 9px 18px;
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			background: none;
+			color: inherit;
+			transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+		}
+
+		.btn-primary {
+			background: linear-gradient(to right, var(--primary), var(--primary-strong));
+			color: #f9fafb;
+			box-shadow: 0 10px 25px rgba(79, 70, 229, 0.45);
+		}
+
+		.btn-primary:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 14px 32px rgba(79, 70, 229, 0.55);
+		}
+
+		.btn-ghost {
+			border-color: rgba(148, 163, 184, 0.4);
+			background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.15), transparent 55%);
+			color: var(--text-soft);
+		}
+
+		.btn-ghost:hover {
+			color: var(--text);
+			border-color: rgba(148, 163, 184, 0.7);
+		}
+
+		main {
+			flex: 1;
+		}
+
+		.section {
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 32px 20px 56px;
+		}
+
+		/* Hero */
+
+		.hero {
+			display: grid;
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+			gap: 40px;
+			align-items: center;
+			padding-top: 40px;
+			padding-bottom: 48px;
+		}
+
+		.hero-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 4px 11px 4px 5px;
+			border-radius: 999px;
+			background: rgba(15, 23, 42, 0.8);
+			border: 1px solid rgba(148, 163, 184, 0.4);
+			color: var(--text-soft);
+			font-size: 11px;
+			margin-bottom: 14px;
+		}
+
+		.hero-pill-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 20px;
+			height: 20px;
+			border-radius: 999px;
+			background: linear-gradient(to bottom right, var(--primary), #0ea5e9);
+			font-size: 13px;
+		}
+
+		.hero-kicker {
+			font-weight: 500;
+			color: var(--text-soft);
+		}
+
+		.hero-title {
+			font-size: clamp(2.3rem, 3vw + 1.2rem, 3.4rem);
+			line-height: 1.05;
+			font-weight: 700;
+			margin-bottom: 12px;
+			letter-spacing: -0.035em;
+		}
+
+		.hero-highlight {
+			background: linear-gradient(to right, var(--primary), #0ea5e9);
+			-webkit-background-clip: text;
+			color: transparent;
+		}
+
+		.hero-subtitle {
+			font-size: 15px;
+			line-height: 1.6;
+			color: var(--text-soft);
+			max-width: 34rem;
+			margin-bottom: 22px;
+		}
+
+		.hero-list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 6px 18px;
+			margin-bottom: 22px;
+			font-size: 13px;
+			color: var(--text-soft);
+		}
+
+		.hero-list-item {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.hero-list-dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 999px;
+			background: linear-gradient(to right, var(--accent), #0ea5e9);
+		}
+
+		.hero-cta-row {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px 14px;
+			margin-bottom: 12px;
+		}
+
+		.hero-meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px 18px;
+			font-size: 11px;
+			color: var(--text-soft);
+		}
+
+		.hero-meta span {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.hero-meta-badge {
+			width: 8px;
+			height: 8px;
+			border-radius: 999px;
+			background: radial-gradient(circle at 30% 30%, #bbf7d0 0, #22c55e 40%, transparent 70%);
+			box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
+		}
+
+		/* Right / visual */
+
+		.hero-visual {
+			position: relative;
+		}
+
+		.hero-card {
+			position: relative;
+			background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.2) 0, rgba(15, 23, 42, 0.95) 55%);
+			border-radius: var(--radius-xl);
+			border: 1px solid var(--card-border);
+			box-shadow: var(--shadow-soft);
+			padding: 18px 18px 16px;
+			overflow: hidden;
+		}
+
+		.hero-card-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 16px;
+		}
+
+		.hero-card-user {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.hero-card-avatar {
+			width: 34px;
+			height: 34px;
+			border-radius: 999px;
+			background: radial-gradient(circle at 30% 0, #fef9c3 0, #4b5563 40%, #020617 80%);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 14px;
+			font-weight: 600;
+			color: #e5e7eb;
+			border: 1px solid rgba(148, 163, 184, 0.7);
+		}
+
+		.hero-card-user-info {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+		}
+
+		.hero-card-user-info strong {
+			font-size: 12px;
+		}
+
+		.hero-card-user-info span {
+			font-size: 11px;
+			color: var(--text-soft);
+		}
+
+		.hero-card-pill {
+			font-size: 11px;
+			padding: 4px 8px;
+			border-radius: 999px;
+			background: rgba(15, 23, 42, 0.85);
+			border: 1px solid rgba(148, 163, 184, 0.6);
+			color: var(--text-soft);
+		}
+
+		.hero-card-main {
+			display: grid;
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+			gap: 16px;
+			align-items: flex-start;
+		}
+
+		.hero-card-panel {
+			background: rgba(15, 23, 42, 0.95);
+			border-radius: 14px;
+			border: 1px solid rgba(51, 65, 85, 0.9);
+			padding: 12px 12px 10px;
+		}
+
+		.hero-card-panel h3 {
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.12em;
+			color: var(--text-soft);
+			margin: 0 0 8px;
+		}
+
+		.hero-card-panel h2 {
+			font-size: 18px;
+			margin: 0 0 6px;
+		}
+
+		.hero-card-panel p {
+			margin: 0 0 8px;
+			font-size: 12px;
+			color: #9ca3af;
+		}
+
+		.hero-card-list {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			gap: 4px;
+			font-size: 11px;
+		}
+
+		.hero-card-list li {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.hero-card-list span {
+			color: var(--text-soft);
+		}
+
+		.hero-card-chip {
+			padding: 3px 7px;
+			border-radius: 999px;
+			font-size: 10px;
+			background: rgba(22, 163, 74, 0.22);
+			color: #bbf7d0;
+		}
+
+		.hero-card-progress {
+			margin-top: 6px;
+		}
+
+		.hero-card-progress-bar {
+			width: 100%;
+			height: 5px;
+			border-radius: 999px;
+			background: rgba(15, 23, 42, 0.9);
+			overflow: hidden;
+		}
+
+		.hero-card-progress-bar span {
+			display: block;
+			height: 100%;
+			width: 58%;
+			border-radius: inherit;
+			background: linear-gradient(to right, var(--accent), #22c55e, #0ea5e9);
+		}
+
+		.hero-card-progress-label {
+			margin-top: 4px;
+			font-size: 10px;
+			color: var(--text-soft);
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.hero-card-second {
+			display: grid;
+			gap: 8px;
+		}
+
+		.hero-card-mini {
+			background: #020617;
+			border-radius: 14px;
+			border: 1px solid rgba(51, 65, 85, 0.9);
+			padding: 10px 11px 9px;
+			font-size: 11px;
+		}
+
+		.hero-card-mini-header {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 4px;
+			color: var(--text-soft);
+		}
+
+		.hero-card-mini-main {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.hero-card-badge {
+			padding: 3px 7px;
+			border-radius: 999px;
+			border: 1px solid rgba(37, 99, 235, 0.8);
+			background: rgba(30, 64, 175, 0.35);
+			color: #dbeafe;
+			font-size: 10px;
+		}
+
+		.hero-card-taglist {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			margin-top: 4px;
+		}
+
+		.hero-card-tag {
+			padding: 2px 6px;
+			border-radius: 999px;
+			background: rgba(15, 23, 42, 0.9);
+			color: var(--text-soft);
+		}
+
+		.hero-card-floating {
+			position: absolute;
+			right: -16px;
+			top: -20px;
+			width: 120px;
+			height: 120px;
+			border-radius: 999px;
+			background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.9) 0, rgba(59, 130, 246, 0.45) 35%, transparent 70%);
+			filter: blur(4px);
+			opacity: 0.75;
+			pointer-events: none;
+		}
+
+		.hero-card-orbit {
+			position: absolute;
+			inset: -60px;
+			border-radius: 999px;
+			border: 1px dashed rgba(148, 163, 184, 0.28);
+			pointer-events: none;
+		}
+
+		/* Sections */
+
+		.section-header {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 22px;
+		}
+
+		.section-kicker {
+			font-size: 12px;
+			text-transform: uppercase;
+			letter-spacing: 0.16em;
+			color: var(--text-soft);
+			margin-bottom: 4px;
+		}
+
+		.section-title {
+			font-size: 22px;
+			font-weight: 600;
+			margin: 0 0 4px;
+		}
+
+		.section-subtitle {
+			font-size: 13px;
+			color: var(--text-soft);
+			max-width: 32rem;
+		}
+
+		.section-note {
+			font-size: 12px;
+			color: var(--text-soft);
+		}
+
+		/* Features grid */
+
+		.features-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+		}
+
+		.feature-card {
+			background: rgba(15, 23, 42, 0.95);
+			border-radius: var(--radius-lg);
+			border: 1px solid var(--card-border);
+			padding: 12px 13px 11px;
+			box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+		}
+
+		.feature-badge {
+			width: 24px;
+			height: 24px;
+			border-radius: 999px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 13px;
+			background: var(--primary-soft);
+			color: #e5e7eb;
+			margin-bottom: 8px;
+		}
+
+		.feature-card h3 {
+			font-size: 14px;
+			margin: 0 0 4px;
+		}
+
+		.feature-card p {
+			font-size: 12px;
+			margin: 0;
+			color: var(--text-soft);
+		}
+
+		/* Audience */
+
+		.audience-grid {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 10px;
+		}
+
+		.audience-chip {
+			border-radius: 999px;
+			border: 1px solid var(--card-border);
+			background: rgba(15, 23, 42, 0.9);
+			padding: 7px 10px;
+			font-size: 12px;
+			text-align: center;
+			color: var(--text-soft);
+		}
+
+		/* Workflows */
+
+		.workflows-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 10px;
+		}
+
+		.workflow-pill {
+			border-radius: 999px;
+			border: 1px solid rgba(55, 65, 81, 0.8);
+			background: rgba(15, 23, 42, 0.9);
+			padding: 7px 11px;
+			font-size: 12px;
+			color: var(--text-soft);
+		}
+
+		/* Pricing */
+
+		.pricing-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 16px;
+		}
+
+		.pricing-card {
+			border-radius: var(--radius-lg);
+			border: 1px solid var(--card-border);
+			background: rgba(15, 23, 42, 0.95);
+			padding: 14px 14px 12px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.pricing-card--highlight {
+			border-color: rgba(79, 70, 229, 0.95);
+			background: radial-gradient(circle at top, rgba(79, 70, 229, 0.32), rgba(15, 23, 42, 0.98) 50%);
+			box-shadow: 0 18px 40px rgba(55, 48, 163, 0.7);
+		}
+
+		.pricing-name {
+			font-size: 13px;
+			font-weight: 600;
+			margin-bottom: 2px;
+		}
+
+		.pricing-price {
+			font-size: 20px;
+			font-weight: 600;
+			margin-bottom: 4px;
+		}
+
+		.pricing-meta {
+			font-size: 11px;
+			color: var(--text-soft);
+			margin-bottom: 8px;
+		}
+
+		.pricing-tag {
+			position: absolute;
+			top: 10px;
+			right: 12px;
+			font-size: 10px;
+			padding: 3px 8px;
+			border-radius: 999px;
+			background: rgba(22, 163, 74, 0.18);
+			color: #bbf7d0;
+			border: 1px solid rgba(22, 163, 74, 0.7);
+		}
+
+		.pricing-cta {
+			margin-top: 4px;
+		}
+
+		/* FAQ */
+
+		.faq-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+		}
+
+		.faq-item {
+			border-radius: 12px;
+			border: 1px solid var(--card-border);
+			background: rgba(15, 23, 42, 0.95);
+			padding: 10px 11px 9px;
+		}
+
+		.faq-item h3 {
+			font-size: 13px;
+			margin: 0 0 4px;
+		}
+
+		.faq-item p {
+			font-size: 12px;
+			margin: 0;
+			color: var(--text-soft);
+		}
+
+		/* CTA */
+
+		.cta {
+			border-radius: 22px;
+			border: 1px solid rgba(55, 65, 81, 0.9);
+			background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.4), rgba(15, 23, 42, 0.98) 55%);
+			padding: 18px 16px;
+			display: grid;
+			grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+			gap: 16px;
+			align-items: center;
+			box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+		}
+
+		.cta-heading {
+			font-size: 19px;
+			font-weight: 600;
+			margin: 0 0 4px;
+		}
+
+		.cta-sub {
+			font-size: 13px;
+			color: #e5e7eb;
+			max-width: 30rem;
+		}
+
+		.cta-form {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			justify-content: flex-end;
+			align-items: center;
+		}
+
+		.cta-input-wrap {
+			position: relative;
+			flex: 1 1 180px;
+			min-width: 0;
+		}
+
+		.cta-input {
+			width: 100%;
+			border-radius: 999px;
+			border: 1px solid rgba(148, 163, 184, 0.7);
+			background: rgba(15, 23, 42, 0.85);
+			color: #f9fafb;
+			font-size: 13px;
+			padding: 9px 12px 9px 32px;
+			outline: none;
+		}
+
+		.cta-input::placeholder {
+			color: rgba(148, 163, 184, 0.9);
+		}
+
+		.cta-input-icon {
+			position: absolute;
+			left: 10px;
+			top: 50%;
+			transform: translateY(-50%);
+			font-size: 13px;
+			color: rgba(148, 163, 184, 0.9);
+		}
+
+		.cta-note {
+			flex-basis: 100%;
+			text-align: right;
+			font-size: 11px;
+			color: rgba(226, 232, 240, 0.9);
+		}
+
+		/* Footer */
+
+		footer {
+			border-top: 1px solid rgba(15, 23, 42, 0.9);
+			background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617 55%);
+		}
+
+		.footer-inner {
+			max-width: 1120px;
+			margin: 0 auto;
+			padding: 14px 20px 18px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			font-size: 11px;
+			color: var(--text-soft);
+		}
+
+		.footer-links {
+			display: flex;
+			gap: 12px;
+		}
+
+		.footer-links a {
+			color: var(--text-soft);
+		}
+
+		/* Responsive */
+
+		@media (max-width: 960px) {
+			.hero {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.hero-visual {
+				order: -1;
+			}
+
+			.cta {
+				grid-template-columns: minmax(0, 1fr);
+				padding: 16px 14px;
+			}
+
+			.cta-form {
+				justify-content: flex-start;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.nav-links {
+				display: none;
+			}
+
+			.hero {
+				padding-top: 28px;
+				padding-bottom: 36px;
+			}
+
+			.features-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.audience-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+
+			.workflows-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.pricing-grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.faq-grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+
+		@media (max-width: 540px) {
+			.section {
+				padding-inline: 16px;
+			}
+
+			.hero-title {
+				font-size: 2.1rem;
+			}
+
+			.hero-list {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.features-grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.audience-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.workflows-grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.cta-form {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			.cta-note {
+				text-align: left;
+			}
+		}
+	
+/* ---- Apple-style motion additions (inserted by assistant) ---- */
+/* respects prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes floatSlow {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-8px) rotate(4deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  .hero-card-floating {
+    animation: floatSlow 8s cubic-bezier(.2,.8,.2,1) infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .hero-visual[data-parallax="true"] {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+  .hero-card {
+    transition: transform 420ms cubic-bezier(.16,.84,.24,1), box-shadow 420ms;
+    transform-origin: center;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+    transition: opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 560ms ease, transform 560ms ease;
+  }
+  .reveal-stagger.in > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-card:hover {
+    transform: translateY(-6px) translateZ(6px) scale(1.006);
+    box-shadow: 0 26px 60px rgba(2,6,23,0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-floating,
+  .hero-card,
+  .reveal,
+  .reveal-stagger > * { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+</style>
+</head>
+<body>
+	<div class="page">
+		<header>
+			<nav class="nav">
+				<div class="logo">
+					<div class="logo-mark">
+						<div class="logo-inner">A</div>
+					</div>
+					<div>
+						<div class="logo-text-main">AION</div>
+						<div class="logo-text-sub">AI Learning & Skill Coach</div>
+					</div>
+				</div>
+
+				<div class="nav-links">
+					<a href="#what">What AION Does</a>
+					<a href="#who">Who It’s For</a>
+					<a href="#features">Features</a>
+					<a href="#pricing">Pricing</a>
+					<a href="#faq">FAQ</a>
+				</div>
+
+				<div class="nav-cta">
+					<button class="btn btn-ghost" type="button">Sign in</button>
+					<a href="#get-started" class="btn btn-primary">Get your AI roadmap</a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="section hero" id="top">
+				<div>
+					<div class="hero-pill">
+						<div class="hero-pill-badge">⚡</div>
+						<span class="hero-kicker">10‑minute AI lessons, tailored to your job</span>
+					</div>
+
+					<h1 class="hero-title">
+						AI that <span class="hero-highlight">adapts to you.</span><br />
+						Learn smarter. Grow faster.
+					</h1>
+
+					<p class="hero-subtitle">
+						AION builds a personalized AI learning and implementation roadmap for your role and goals — daily 10‑minute lessons, automation suggestions, and tools matched to your career.
+					</p>
+
+					<div class="hero-list">
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>Personalized AI learning journey</span>
+						</div>
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>Daily tasks & micro‑lessons</span>
+						</div>
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>Industry‑based tool recommendations</span>
+						</div>
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>Workflow automation ideas</span>
+						</div>
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>Skill roadmap & progress tracking</span>
+						</div>
+						<div class="hero-list-item">
+							<span class="hero-list-dot"></span>
+							<span>AI‑powered mentor chatbot</span>
+						</div>
+					</div>
+
+					<div class="hero-cta-row">
+						<a href="#get-started" class="btn btn-primary">
+							Get your AI roadmap
+							<span>→</span>
+						</a>
+						<a href="#features" class="btn btn-ghost">
+							View features
+						</a>
+					</div>
+
+					<div class="hero-meta">
+						<span>
+							<span class="hero-meta-badge"></span>
+							10 min a day, beginner‑friendly
+						</span>
+						<span>For students, employees, freelancers & teams</span>
+					</div>
+				</div>
+
+				<div class="hero-visual" aria-hidden="true">
+					<div class="hero-card">
+						<div class="hero-card-floating"></div>
+						<div class="hero-card-orbit"></div>
+
+						<div class="hero-card-header">
+							<div class="hero-card-user">
+								<div class="hero-card-avatar">AM</div>
+								<div class="hero-card-user-info">
+									<strong>Your AI Coach</strong>
+									<span>Learning profile: Marketing manager</span>
+								</div>
+							</div>
+							<div class="hero-card-pill">
+								Daily plan • 10 min
+							</div>
+						</div>
+
+						<div class="hero-card-main">
+							<div class="hero-card-panel">
+								<h3>Today’s roadmap</h3>
+								<h2>Automate your email & content pipeline</h2>
+								<p>
+									3 micro‑lessons and 2 live workflows designed around your tools and industry.
+								</p>
+
+								<ul class="hero-card-list">
+									<li>
+										<span>AI skill assessment</span>
+										<span class="hero-card-chip">Calibrated</span>
+									</li>
+									<li>
+										<span>Roadmap stage</span>
+										<span>Intermediate</span>
+									</li>
+									<li>
+										<span>Next milestone</span>
+										<span>First automation live</span>
+									</li>
+								</ul>
+
+								<div class="hero-card-progress">
+									<div class="hero-card-progress-bar">
+										<span></span>
+									</div>
+									<div class="hero-card-progress-label">
+										<span>Weekly progress</span>
+										<span>58%</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="hero-card-second">
+								<div class="hero-card-mini">
+									<div class="hero-card-mini-header">
+										<span>AI Task Coach</span>
+										<span>Today</span>
+									</div>
+									<div class="hero-card-mini-main">
+										<div>
+											<div>• Summarize 20 emails with AI</div>
+											<div>• Draft 3 posts from your data</div>
+										</div>
+										<div class="hero-card-badge">
+											~12 min
+										</div>
+									</div>
+									<div class="hero-card-taglist">
+										<span class="hero-card-tag">Gmail</span>
+										<span class="hero-card-tag">Sheets</span>
+										<span class="hero-card-tag">ChatGPT</span>
+									</div>
+								</div>
+
+								<div class="hero-card-mini">
+									<div class="hero-card-mini-header">
+										<span>Tool recommendations</span>
+										<span>By role</span>
+									</div>
+									<div>
+										<div>• Email & support automation</div>
+										<div>• Social & content workflows</div>
+										<div>• Data & reporting pipelines</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="what">
+				<div class="section-header">
+					<div>
+						<div class="section-kicker">What AION does</div>
+						<h2 class="section-title">Turn AI from hype into daily habit</h2>
+						<p class="section-subtitle">
+							AION combines a personalized learning journey, daily micro‑tasks, and real‑world automations so you do not just learn AI — you apply it to your actual work.
+						</p>
+					</div>
+					<div class="section-note">
+						From AI basics to advanced workflows, one 10‑minute session at a time.
+					</div>
+				</div>
+
+				<div class="features-grid" id="features">
+					<div class="feature-card">
+						<div class="feature-badge">🧠</div>
+						<h3>AI Skill Assessment</h3>
+						<p>
+							A quick quiz detects your current level and experience with AI tools, then calibrates your starting point.
+						</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-badge">🗺️</div>
+						<h3>Personalized AI Roadmap</h3>
+						<p>
+							Role‑ and industry‑based paths that guide you from Beginner → Intermediate → Advanced, at your pace.
+						</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-badge">✅</div>
+						<h3>AI Task Coach</h3>
+						<p>
+							Daily bite‑sized tasks and micro‑lessons that fit into a 10‑minute slot, so you build momentum without overwhelm.
+						</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-badge">🧰</div>
+						<h3>AI Tool Library</h3>
+						<p>
+							Hand‑picked tools ranked by job, use‑case, and budget — no more wasting time testing every shiny new app.
+						</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-badge">⚙️</div>
+						<h3>Automation Builder</h3>
+						<p>
+							AI‑suggested workflows for email, data, support, content, and more — matched to the tools you already use.
+						</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-badge">📈</div>
+						<h3>Progress Tracker</h3>
+						<p>
+							See your learning timeline, milestones, and implemented automations in one simple dashboard.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="who">
+				<div class="section-header">
+					<div>
+						<div class="section-kicker">Who it’s for</div>
+						<h2 class="section-title">Designed for real work, not just tutorials</h2>
+						<p class="section-subtitle">
+							AION adapts to your role, industry, and tools — from individual learners to full teams.
+						</p>
+					</div>
+				</div>
+
+				<div class="audience-grid">
+					<div class="audience-chip">Students</div>
+					<div class="audience-chip">Employees</div>
+					<div class="audience-chip">Freelancers</div>
+					<div class="audience-chip">Business owners</div>
+					<div class="audience-chip">Corporations & teams</div>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="section-header">
+					<div>
+						<div class="section-kicker">Real‑world workflows</div>
+						<h2 class="section-title">Automations you can ship this week</h2>
+						<p class="section-subtitle">
+							AION connects AI skills to your daily tasks with ready‑to‑use, guided workflows.
+						</p>
+					</div>
+				</div>
+
+				<div class="workflows-grid">
+					<div class="workflow-pill">Marketing automation</div>
+					<div class="workflow-pill">Customer support AI</div>
+					<div class="workflow-pill">Email summaries & replies</div>
+					<div class="workflow-pill">Content pipeline</div>
+					<div class="workflow-pill">Data workflows</div>
+					<div class="workflow-pill">Business process automation</div>
+				</div>
+			</section>
+
+			<section class="section" id="pricing">
+				<div class="section-header">
+					<div>
+						<div class="section-kicker">Pricing</div>
+						<h2 class="section-title">Start free. Upgrade when AI is part of your routine.</h2>
+						<p class="section-subtitle">
+							Choose the plan that matches how deeply you want AI embedded into your work and team.
+						</p>
+					</div>
+				</div>
+
+				<div class="pricing-grid">
+					<div class="pricing-card">
+						<div class="pricing-name">Starter</div>
+						<div class="pricing-price">Free</div>
+						<div class="pricing-meta">
+							AI basics, daily tasks, and a starter roadmap to get you moving in under a week.
+						</div>
+						<ul class="hero-card-list" style="margin-top:6px;">
+							<li><span>AI skill assessment</span><span>Included</span></li>
+							<li><span>Daily micro‑lessons</span><span>Yes</span></li>
+							<li><span>Tool recommendations</span><span>Basic</span></li>
+						</ul>
+					</div>
+
+					<div class="pricing-card pricing-card--highlight">
+						<div class="pricing-tag">Most popular</div>
+						<div class="pricing-name">Pro</div>
+						<div class="pricing-price">$29<span style="font-size:12px;font-weight:400;">/mo</span></div>
+						<div class="pricing-meta">
+							Full learning paths, automation builder, and an AI mentor to ship live workflows every month.
+						</div>
+						<ul class="hero-card-list" style="margin-top:6px;">
+							<li><span>All Starter features</span><span>+</span></li>
+							<li><span>Full AI roadmaps</span><span>Yes</span></li>
+							<li><span>Automation builder</span><span>Included</span></li>
+							<li><span>AI mentor chatbot</span><span>Unlimited</span></li>
+						</ul>
+						<div class="pricing-cta">
+							<a href="#get-started" class="btn btn-primary" style="width:100%;justify-content:center;font-size:12px;padding-block:7px;">
+								Start Pro trial
+							</a>
+						</div>
+					</div>
+
+					<div class="pricing-card">
+						<div class="pricing-name">Enterprise</div>
+						<div class="pricing-price">Let’s talk</div>
+						<div class="pricing-meta">
+							Custom onboarding, team analytics, and role‑based AI paths across your entire organization.
+						</div>
+						<ul class="hero-card-list" style="margin-top:6px;">
+							<li><span>Team‑wide roll‑out</span><span>Yes</span></li>
+							<li><span>Custom training</span><span>Available</span></li>
+							<li><span>Team analytics</span><span>Included</span></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="faq">
+				<div class="section-header">
+					<div>
+						<div class="section-kicker">FAQ</div>
+						<h2 class="section-title">Answers to common questions</h2>
+					</div>
+				</div>
+
+				<div class="faq-grid">
+					<div class="faq-item">
+						<h3>Does AION work for beginners?</h3>
+						<p>
+							Yes. AION adapts to your experience level and tools. The assessment finds your starting point and builds from there.
+						</p>
+					</div>
+					<div class="faq-item">
+						<h3>How much time do I need?</h3>
+						<p>
+							Just 10 minutes daily. Each session is designed as a micro‑lesson plus one practical task or workflow step.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="get-started">
+				<div class="cta">
+					<div>
+						<h2 class="cta-heading">Ready to get your personalized AI roadmap?</h2>
+						<p class="cta-sub">
+							Answer a few quick questions and AION will generate a learning and automation plan tailored to your role, tools, and goals.
+						</p>
+					</div>
+					<form class="cta-form">
+						<div class="cta-input-wrap">
+							<span class="cta-input-icon">✉️</span>
+							<input
+								type="email"
+								class="cta-input"
+								placeholder="Work email"
+								required
+							/>
+						</div>
+						<button type="submit" class="btn btn-primary">
+							Get your AI roadmap
+						</button>
+						<div class="cta-note">
+							No spam. AION uses your answers only to personalize your plan.
+						</div>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="footer-inner">
+				<div>© <span id="year"></span> AION. All rights reserved.</div>
+				<div class="footer-links">
+					<a href="#top">Back to top</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<script>
+		document.getElementById("year").textContent = new Date().getFullYear();
+	</script>
+
+<!-- Animation script inserted by assistant -->
+<script>
+(function(){
+  // scroll reveal using IntersectionObserver
+  const revealElems = document.querySelectorAll('.reveal, .reveal-stagger');
+  if('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries, o) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) {
+          e.target.classList.add('in');
+          o.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealElems.forEach(el => obs.observe(el));
+  } else {
+    revealElems.forEach(el => el.classList.add('in'));
+  }
+
+  // small pointer-based parallax on the hero visual (desktop only)
+  const parallaxRoot = document.querySelector('.hero-visual[data-parallax]');
+  if(parallaxRoot && window.matchMedia('(pointer: fine)').matches){
+    const card = parallaxRoot.querySelector('.hero-card') || parallaxRoot;
+    document.addEventListener('pointermove', (ev) => {
+      const r = parallaxRoot.getBoundingClientRect();
+      const x = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const y = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      card.style.transform = `rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateZ(6px)`;
+    });
+    parallaxRoot.addEventListener('pointerleave', () => card.style.transform = '');
+  }
+})();
+</script>
+</body>
+</html>
